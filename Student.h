@@ -2,6 +2,7 @@
 #define STUDENT_H_
 
 #include "Exceptions.h"
+#include "SimpleString.h"
 
 // Enums -> represents student categories in a type-safe way
 enum class Level {
@@ -18,8 +19,8 @@ enum class Branch {
 // Abstract Base Class Student
 class Student {
 private: // No one can access without getters/setters
-    char* rollNumber;
-    char* name;
+    SimpleString rollNumber;
+    SimpleString name;
     Branch studentBranch;
     Level studentLevel;
 
@@ -31,7 +32,7 @@ protected: // Children can access these
 
 public:
     // Constructor declaration
-    Student(const char* roll, const char* studentName, Branch branch, Level level, float mid, float end, float assign);
+    Student(const SimpleString& roll, const SimpleString& studentName, Branch branch, Level level, float mid, float end, float assign);
 
     // Virtual destructor is crucial for a polymorphic base class
     virtual ~Student();
@@ -42,8 +43,13 @@ public:
     // Pure virtual function to get the weighted total marks
     virtual float getTotalMarks() const = 0; 
 
-    // Getter for the roll number (for searching)
-    const char* getRollNumber() const;
+    // Getter for sorting and printing
+    // Getters for sorting and printing
+    const SimpleString& getRollNumber() const;
+    const SimpleString& getName() const;
+    float getMidSemMarks() const;
+    float getEndSemMarks() const;
+    float getAssignmentMarks() const;
 
     // A function to modify marks
     void updateMarks(float mid, float end, float assign);
@@ -52,14 +58,14 @@ public:
 
 class BTechStudent : public Student {
 public:
-    BTechStudent(const char* roll, const char* studentName, Branch branch, float mid, float end, float assign);
+    BTechStudent(const SimpleString& roll, const SimpleString& studentName, Branch branch, float mid, float end, float assign);
     void calculateGrade() override;
     float getTotalMarks() const override;
 };
 
 class MTechStudent : public Student {
 public:
-    MTechStudent(const char* roll, const char* studentName, Branch branch, float mid, float end, float assign);
+    MTechStudent(const SimpleString& roll, const SimpleString& studentName, Branch branch, float mid, float end, float assign);
     void calculateGrade() override;
     float getTotalMarks() const override;
 };
@@ -67,7 +73,7 @@ public:
 
 class PhDStudent : public Student {
 public:
-    PhDStudent(const char* roll, const char* studentName, Branch branch, float mid, float end, float assign);
+    PhDStudent(const SimpleString& roll, const SimpleString& studentName, Branch branch, float mid, float end, float assign);
     void calculateGrade() override;
     float getTotalMarks() const override;
 };

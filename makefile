@@ -1,27 +1,36 @@
-# Compiler
+# Makefile for the Student Database Project
+
+# Compiler and Assembler
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -g
+ASM = nasm
+ASMFLAGS = -f elf64
+CXXFLAGS = -c # -Wall -std=c++11
 
-# List of source files
-SRCS = main.cpp Course.cpp Student.cpp Utils.cpp
-
-# Object files (replace .cpp with .o)
-OBJS = $(SRCS:.cpp=.o)
-
-# Output binary
+# Executable name
 TARGET = main
 
-# Default rule
+# Source files
+CPP_SOURCES = main.cpp Student.cpp Course.cpp SimpleString.cpp Trie.cpp SimpleIO.cpp
+ASM_SOURCES = syscall.s
+
+# Object files (automatically generated from source files)
+OBJECTS = $(CPP_SOURCES:.cpp=.o) $(ASM_SOURCES:.s=.o)
+
+# Default rule: build the executable
 all: $(TARGET)
 
-# Link all object files into the final executable
-$(TARGET): $(OBJS)
-	$(CXX) $(CXXFLAGS) -o $@ $^
+# Rule to link the final executable from all object files
+$(TARGET): $(OBJECTS)
+	$(CXX) $(OBJECTS) -o $(TARGET)
 
-# Compile each .cpp file into a .o object file
+# Rule to compile C++ source files into object files
 %.o: %.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) $(CXXFLAGS) $< -o $@
 
-# Clean build artifacts
+# Rule to assemble assembly files into object files
+%.o: %.s
+	$(ASM) $(ASMFLAGS) $< -o $@
+
+# Rule to clean up build files
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -f $(OBJECTS) $(TARGET)
