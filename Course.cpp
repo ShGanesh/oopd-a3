@@ -105,19 +105,38 @@ void Course::sortByTotalMarks() {
 
 // Printing in a Tabular FOrmat
 void Course::printList() const {
-    SimpleIO::printLine("-------------------------------------------------");
+    SimpleIO::printLine("-------------------------------------------------------------------");
     SimpleIO::print("Roll Number", 20);
-    SimpleIO::print("Name", 20);
-    SimpleIO::printLine("Total Marks");
-    SimpleIO::printLine("-------------------------------------------------");
+    SimpleIO::print("Name", 25);
+    SimpleIO::printLine("Total Marks (Weighted)");
+    SimpleIO::printLine("-------------------------------------------------------------------");
 
     for (int i = 0; i < currentSize; ++i) {
         SimpleIO::print(students[i]->getRollNumber(), 20);
-        SimpleIO::print(students[i]->getName(), 20);
+        SimpleIO::print(students[i]->getName(), 25);
         SimpleIO::printLine(students[i]->getTotalMarks());
     }
-    SimpleIO::printLine("-------------------------------------------------");
+    SimpleIO::printLine("-------------------------------------------------------------------");
 }
+
+// Printing Single entity
+void Course::printOne(const SimpleString& rollNumber) const {
+    SimpleIO::printLine("-------------------------------------------------------------------");
+    SimpleIO::print("Roll Number", 20);
+    SimpleIO::print("Name", 20);
+    SimpleIO::printLine("Total Marks (Weighted)");
+    SimpleIO::printLine("-------------------------------------------------------------------");
+
+    for (int i = 0; i < currentSize; ++i) {
+        if (students[i]->getRollNumber() == rollNumber){
+            SimpleIO::print(students[i]->getRollNumber(), 20);
+            SimpleIO::print(students[i]->getName(), 20);
+            SimpleIO::printLine(students[i]->getTotalMarks());
+        }
+    }
+    SimpleIO::printLine("-------------------------------------------------------------------");
+}
+
 
 int Course::getSize() const {
     return currentSize;

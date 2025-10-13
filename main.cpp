@@ -10,10 +10,10 @@
 // A simple helper to print a title for each test section
 void print_test_header(const char* title) {
     SimpleIO::printLine("");
-    SimpleIO::printLine("=============================================");
+    SimpleIO::printLine("=======================================================");
     SimpleIO::print("    ");
     SimpleIO::printLine(title);
-    SimpleIO::printLine("=============================================");
+    SimpleIO::printLine("=======================================================");
 }
 
 // Helper to convert string to integer
@@ -123,7 +123,7 @@ int main() {
     Course oopdCourse;
     const char* GOODFILE_NAME = "data/students.dat";
 
-    SimpleIO::printLine("OOPD Assignment 3: Student Database Management System");
+    SimpleIO::printLine("\n\nOOPD Assignment 3: Student Database Management System");
     SimpleIO::printLine("We shall be testing a few cases too.");
 
     // TEST 1: ADDING VALID STUDENT DATA (From GOODFILE)
@@ -166,8 +166,39 @@ int main() {
 
 
     // --- TEST 2: SORTING AND PRINTING ---
-    print_test_header("TEST 2: Initial Unsorted List");
+    print_test_header("TEST 2: Printing Initial Unsorted List");
     oopdCourse.printList();
+
+    // TEST 1: ADDING VALID STUDENTS
+    print_test_header("TEST 3: Adding More Valid Students through code");
+    try {
+        oopdCourse += new BTechStudent("BTECH23507", "Pehli Mahila", Branch::CSE, 80, 85, 92);
+        oopdCourse += new MTechStudent("MT25005", "Doosri Mahila", Branch::ECE, 87, 95, 98);
+        oopdCourse += new PhDStudent("21715", "Teesri Mahila Kaur", Branch::CSE, 76, 78, 89);
+        oopdCourse += new BTechStudent("BTECH23111", "Chauthi Mahila", Branch::CSE, 96, 94, 90);
+        oopdCourse += new BTechStudent("BTECH23305", "Panchwi Mahila", Branch::ECE, 82, 85, 91);
+
+        SimpleIO::printLine(">> Success: 5 More students added to the course.");
+        SimpleIO::printLine(">> Printing Unsorted List.");
+        oopdCourse.printList();
+
+    } catch (const StudentDBException& e) {
+        SimpleIO::print(">> Unexpected Error: ");
+        SimpleIO::printLine(e.getMessage());
+    }
+
+    print_test_header("TEST 4: Modifying entities through Roll Number");
+    try {
+        Student& studentToModify = oopdCourse["BTECH23501"];
+        studentToModify.updateMarks(80, 90, 100);
+        oopdCourse.printOne("BTECH23501");
+        SimpleIO::printLine(">> Success: Student record updated.");
+
+    } catch (const StudentNotFoundException& e) {
+        SimpleIO::print(">> Error: ");
+        SimpleIO::printLine(e.getMessage());
+    }
+
     
     SimpleIO::printLine("\n>> Sorting list by name...");
     oopdCourse.sort(SortCriteria::BY_NAME);
@@ -181,10 +212,10 @@ int main() {
     oopdCourse.sort(SortCriteria::BY_TOTAL_MARKS);
     oopdCourse.printList();
 
-    // --- TEST 3: HANDLING INVALID INPUT EXCEPTIONS ---
-    print_test_header("TEST 3: Handling Invalid Inputs");
+    // --- TEST 5: HANDLING INVALID INPUT EXCEPTIONS ---
+    print_test_header("TEST 4: Handling Invalid Inputs");
 
-    // Test 3a: Invalid Character in Name
+    // Test 5a: Invalid Character in Name
     try {
         SimpleIO::printLine("\n>> Attempting to add student with numbers in name...");
         oopdCourse += new BTechStudent("BTECH23999", "Test Name123", Branch::CSE, 50, 50, 50);
@@ -193,11 +224,11 @@ int main() {
         SimpleIO::printLine(e.getMessage());
     }
 
- /*
+
     // The next few tests hinder the normal program flow too much.
     // You can uncomment and test them.
-
-    // Test 3b: No Second Name
+    /*
+    // Test 5b: No Second Name
     try {
         SimpleIO::printLine("\n>> Attempting to add student with a single name...");
         oopdCourse += new BTechStudent("BTECH23998", "Test", Branch::ECE, 50, 50, 50);
@@ -206,7 +237,7 @@ int main() {
         SimpleIO::printLine(e.getMessage());
     }
     
-    // Test 3c: Invalid Roll Number
+    // Test 5c: Invalid Roll Number
     try {
         SimpleIO::printLine("\n>> Attempting to add student with invalid roll number...");
         oopdCourse += new BTechStudent("INVALID-ROLL", "Valid Name", Branch::CSE, 50, 50, 50);
@@ -215,7 +246,7 @@ int main() {
         SimpleIO::printLine(e.getMessage());
     }
 
-    // Test 3d: Buffer Overflow
+    // Test 5d: Buffer Overflow
     try {
         SimpleIO::printLine("\n>> Attempting to add student with a very long name...");
         oopdCourse += new BTechStudent("BTECH23997", "This Name Is Intentionally Made Very Long To Trigger The Buffer Overflow Exception", Branch::CSE, 50, 50, 50);
@@ -225,12 +256,11 @@ int main() {
     }
 
 
-    // --- TEST 4: HANDLING DATABASE LOGIC EXCEPTIONS ---
+    // --- TEST 6: HANDLING DATABASE LOGIC EXCEPTIONS ---
     print_test_header("TEST 4: Handling Database Logic Errors");
     try {
         SimpleIO::printLine("\n>> Attempting to find a non-existent student...");
         Student& not_found = oopdCourse["NONEXISTENT001"];
-        // This next line should not be reached
         SimpleIO::printLine(">> Error: Arre student mil gaya!.");
     } catch (const StudentNotFoundException& e) {
         SimpleIO::print(">> Caught Expected Error: ");

@@ -40,6 +40,7 @@ public:
 
     void sort(SortCriteria criteria);
     void printList() const;
+    void printOne(const SimpleString& rollNumber) const;
     int getSize() const;
 
 };
