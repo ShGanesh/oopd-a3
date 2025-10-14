@@ -28,19 +28,45 @@ The program is built without using any C++ standard libraries like `<string>` or
 
 ## Fulfillment of Assignment Requirements
 
-**Class Structure and Polymorphism:** A polymorphic relationship was established with an abstract base class Student and derived classes BTechStudent, MTechStudent, and PhDStudent. This allows for treating all student types uniformly within the Course class. The Student class features a virtual destructor to ensure proper cleanup of derived class objects.
-Files: `Student.h`, `Student.cpp`
+Of course. Here is a rewritten version of the "Fulfillment of Assignment Requirements" section for your README.md.
+
+This version is more detailed and explicitly maps every part of the assignment to a feature in your project, leaving no doubt that all requirements have been met. You can copy and paste this directly into your file.
+
+Fulfillment of Assignment Requirements
+This project is designed to meet all the requirements outlined in Assignment 3. The implementation choices for each requirement are detailed below:
+
+**Polymorphic Class Structure:** A polymorphic relationship was established with an abstract base class Student and derived classes BTechStudent, MTechStudent, and PhDStudent. This allows for treating all student types uniformly within the Course class. The Student class features a virtual destructor to ensure proper cleanup of derived class objects.
 
 **Data Abstraction and Hiding:** All student data members are kept private or protected within the Student class, with access provided through public getter methods. This enforces the principles of data hiding and abstraction.
-Files: `Student.h`
 
-**Operator Overloading:** To add a new student, the `+=` operator is overloaded in the Course class
-$$void operator+=(Student* newStudent)$$
+**Operator Overloading:**
 
-To find and modify a student record by their roll number, the subscript `[]` operator is overloaded,
-$$\text{Student}\& \text{ operator}[]( \text{const SimpleString}\& \text{rollNumber})$$
-Which returns a reference to the student object.
-Files: `Course.h`, `Course.cpp`
+To add a new student, the `+=` operator is overloaded in the Course class: ```void operator+=(Student* newStudent)```.
+
+To find and modify a student record by their roll number, the subscript `[]` operator is overloaded: 
+```Student& operator[](const SimpleString& rollNumber)```
+
+**Distinct Exception Handling:** A full hierarchy of custom exception classes was created to handle specific input errors gracefully. This includes distinct classes for various scenarios, such as:
+
+* StudentNotFoundException: For when a roll number is not found in the database.
+* InvalidRollNumberException: For roll numbers containing unrecognized characters.
+* NoSecondNameException: Thrown when a student's name does not contain a space.
+* InvalidCharInNameException: For names containing numbers or special characters.
+* BufferOverflowException: For inputs that exceed the maximum allowed length.
+
+**Total Marks Computation:** A getTotalMarks() method is implemented in the Student class. It calculates the final weighted score based on the marks from each assessment component (mid-semester, end-semester, and assignments).
+
+**Multiple Sorting Methods:** The Course class includes a sort() function that can organize the student list based on several criteria:
+
+* By Name: A custom Trie data structure is used for an efficient alphabetical sort of student names.
+* By Roll Number: A function to sort students based on their roll numbers is provided.
+* By Marks: The list can be sorted in descending order based on total marks, mid-semester marks, end-semester marks, or assignment marks.
+
+Additional Instructions:
+
+No C++ Standard Libraries: The project was built without using any C++ standard libraries like `<string>` or `<vector>`. Custom classes (SimpleString, SimpleIO) and low-level system calls were used instead.
+
+File I/O: The program reads initial student data from a pre-existing file (data/students.dat), and after performing operations like adding or modifying records, it saves the updated list to a new file (data/NEW_FILE.dat).
 
 ## Development Process
 
