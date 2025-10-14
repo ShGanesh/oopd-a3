@@ -7,16 +7,26 @@ static void validateName(const SimpleString&  name) {
     if (name.getLength() > 50) { // Assuming max name length is 50
         throw BufferOverflowException("Name exceeds maximum length of 50 characters.");
     }
-    bool hasSpace = false;
+    int spaceIndex = -1;
     for (int i = 0; nameStr[i] != '\0'; i++) {
         if (nameStr[i] == ' ') {
-            hasSpace = true;
-        } else if (!((nameStr[i] >= 'a' && nameStr[i] <= 'z') || (nameStr[i] >= 'A' && nameStr[i] <= 'Z'))) {
-            throw InvalidCharInNameException("Name contains numbers or special characters.");
+            spaceIndex = i;
+            break; // Found the first space
         }
     }
-    if (!hasSpace) {
+
+    if (spaceIndex == -1) {
         throw NoSecondNameException("Full name required (must contain a space).");
+    }
+
+    // Now, check the "second name" for invalid characters
+    for (int i = spaceIndex + 1; nameStr[i] != '\0'; i++) {
+        // Allow subsequent spaces (for middle names, etc.)
+        if (nameStr[i] == ' ') continue;
+
+        if (!((nameStr[i] >= 'a' && nameStr[i] <= 'z') || (nameStr[i] >= 'A' && nameStr[i] <= 'Z'))) {
+            throw InvalidCharInNameException("Second name contains numbers or special characters.");
+        }
     }
 }
 
@@ -49,7 +59,6 @@ Student::Student(const SimpleString& roll, const SimpleString& studentName, Bran
     this->midSemMarks = mid;
     this->endSemMarks = end;
     this->assignmentMarks = assign;
-    this->grade = 'I'; // 'I' for Incomplete, initially
 }
 
 // Destructor, also frees new dynamic memory
@@ -63,11 +72,26 @@ const SimpleString& Student::getName() const {
     return this->name;
 }
 
+float Student::getMidSemMarks() const {
+    return this->midSemMarks;
+}
+
+float Student::getEndSemMarks() const {
+    return this->endSemMarks;
+}
+
+float Student::getAssignmentMarks() const {
+    return this->assignmentMarks;
+}
+
 void Student::updateMarks(float mid, float end, float assign) {
     this->midSemMarks = mid;
     this->endSemMarks = end;
     this->assignmentMarks = assign;
-    this->calculateGrade(); // Recalculate grade after updating marks
+}
+
+float Student::getTotalMarks() const {
+    return (endSemMarks * 0.6) + (midSemMarks * 0.2) + (assignmentMarks * 0.2);
 }
 
 
@@ -76,49 +100,24 @@ BTechStudent::BTechStudent(const SimpleString& roll, const SimpleString& student
     // Base class constructor is sufficient, so this body is empty.
 }
 
-void BTechStudent::calculateGrade() { 
-    // Grading logic could be different for BTech, MTech and PhDs, so
-    // this was implemented separately in each derived class.
-    float total = this->getTotalMarks(); // Use the total marks
-    if (total >= 90) grade = 'A';
-    else if (total >= 80) grade = 'B';
-    else if (total >= 70) grade = 'C';
-    else if (total >= 60) grade = 'D';
-    else grade = 'F';
-}
-float BTechStudent::getTotalMarks() const {
-    return (endSemMarks * 0.6) + (midSemMarks * 0.2) + (assignmentMarks * 0.2);
-}
-
-
 MTechStudent::MTechStudent(const SimpleString& roll, const SimpleString& studentName, Branch branch, float mid, float end, float assign)
     : Student(roll, studentName, branch, Level::MTECH, mid, end, assign) {
-}
-
-void MTechStudent::calculateGrade() {
-    float total = this->getTotalMarks();
-    if (total >= 90) grade = 'A';
-    else if (total >= 80) grade = 'B';
-    else if (total >= 70) grade = 'C';
-    else if (total >= 60) grade = 'D';
-    else grade = 'F';
-}
-float MTechStudent::getTotalMarks() const {
-    return (endSemMarks * 0.6) + (midSemMarks * 0.2) + (assignmentMarks * 0.2);
 }
 
 PhDStudent::PhDStudent(const SimpleString& roll, const SimpleString& studentName, Branch branch, float mid, float end, float assign)
     : Student(roll, studentName, branch, Level::PHD, mid, end, assign) {
 }
 
-void PhDStudent::calculateGrade() {
-   float total = this->getTotalMarks();
-    if (total >= 90) grade = 'A';
-    else if (total >= 80) grade = 'B';
-    else if (total >= 70) grade = 'C';
-    else if (total >= 60) grade = 'D';
-    else grade = 'F';
+/*
+In case of different marking schemes, we can override this method in derived classes. For example:
+float BTechStudent::getTotalMarks() const {
+    return (endSemMarks * 0.5) + (midSemMarks * 0.3) + (assignmentMarks * 0.2);
 }
-float PhDStudent::getTotalMarks() const {
-    return (endSemMarks * 0.6) + (midSemMarks * 0.2) + (assignmentMarks * 0.2);
+*/
+const Level Student::getLevel() const {
+    return this->studentLevel;
+}
+
+const Branch Student::getBranch() const {
+    return this->studentBranch;
 }

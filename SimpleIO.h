@@ -13,6 +13,8 @@ public:
 
     // Print with padding
     static void print(const SimpleString& message, int width);
+    static void print(float value, int width); // <-- ADD THIS LINE
+
 
     // Print with a newline
     static void printLine(const char* message);

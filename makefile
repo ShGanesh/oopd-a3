@@ -4,7 +4,7 @@
 CXX = g++
 ASM = nasm
 ASMFLAGS = -f elf64
-CXXFLAGS = -c # -Wall -std=c++11
+CXXFLAGS = -c
 
 # Executable name
 TARGET = main
@@ -13,7 +13,7 @@ TARGET = main
 CPP_SOURCES = main.cpp Student.cpp Course.cpp SimpleString.cpp Trie.cpp SimpleIO.cpp
 ASM_SOURCES = syscall.s
 
-# Object files (automatically generated from source files)
+# Object files
 OBJECTS = $(CPP_SOURCES:.cpp=.o) $(ASM_SOURCES:.s=.o)
 
 # Default rule: build the executable

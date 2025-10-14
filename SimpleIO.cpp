@@ -98,6 +98,26 @@ void SimpleIO::print(const SimpleString& message, int width) {
     }
 }
 
+void SimpleIO::print(float value, int width) {
+    char buffer[32];
+    float_to_string(value, buffer); // This helper function is already in your file
+
+    // We need the string's length to calculate padding
+    int len = 0;
+    while(buffer[len] != '\0') {
+        len++;
+    }
+
+    sys_write(buffer); // Print the number
+
+    // Now, print the padding
+    int padding = width - len;
+    if (padding < 0) padding = 0;
+    for (int i = 0; i < padding; ++i) {
+        sys_write(" ");
+    }
+}
+
 void SimpleIO::printLine(const char* message) {
     sys_write(message);
     sys_write("\n");

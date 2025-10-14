@@ -4,7 +4,6 @@
 #include "Exceptions.h"
 #include "SimpleString.h"
 
-// Enums -> represents student categories in a type-safe way
 enum class Level {
     BTECH,
     MTECH,
@@ -37,45 +36,39 @@ public:
     // Virtual destructor is crucial for a polymorphic base class
     virtual ~Student();
 
-    // Pure virtual function to be implemented by derived classes
-    virtual void calculateGrade() = 0;
+    // To get the weighted total marks
+    float getTotalMarks() const; 
 
-    // Pure virtual function to get the weighted total marks
-    virtual float getTotalMarks() const = 0; 
-
-    // Getter for sorting and printing
     // Getters for sorting and printing
     const SimpleString& getRollNumber() const;
     const SimpleString& getName() const;
     float getMidSemMarks() const;
     float getEndSemMarks() const;
     float getAssignmentMarks() const;
+    const Level getLevel() const;
+    const Branch getBranch() const;
 
     // A function to modify marks
     void updateMarks(float mid, float end, float assign);
 };
 
-
+// Assuming fixed weightages for simplicity. If those are different, we can modify the derived classes accordingly.
 class BTechStudent : public Student {
 public:
     BTechStudent(const SimpleString& roll, const SimpleString& studentName, Branch branch, float mid, float end, float assign);
-    void calculateGrade() override;
-    float getTotalMarks() const override;
+    // float getTotalMarks() const override;
 };
 
 class MTechStudent : public Student {
 public:
     MTechStudent(const SimpleString& roll, const SimpleString& studentName, Branch branch, float mid, float end, float assign);
-    void calculateGrade() override;
-    float getTotalMarks() const override;
+    // float getTotalMarks() const override;
 };
-
 
 class PhDStudent : public Student {
 public:
     PhDStudent(const SimpleString& roll, const SimpleString& studentName, Branch branch, float mid, float end, float assign);
-    void calculateGrade() override;
-    float getTotalMarks() const override;
+    // float getTotalMarks() const override;
 };
 
 #endif // STUDENT_H_

@@ -10,7 +10,10 @@ class Student;
 enum class SortCriteria {
     BY_NAME,
     BY_ROLL,
-    BY_TOTAL_MARKS
+    BY_TOTAL_MARKS,
+    BY_MIDSEM_MARKS,
+    BY_ENDSEM_MARKS,
+    BY_ASSIGNMENT_MARKS
 };
 
 
@@ -27,6 +30,9 @@ private:
     void sortByName();
     void sortByRollNumber();
     void sortByTotalMarks();
+    void sortByMidSemMarks();
+    void sortByEndSemMarks();
+    void sortByAssignmentMarks();
 
 public:
     Course();
@@ -37,6 +43,8 @@ public:
 
     // Operator to find and modify a student by roll number
     Student& operator[](const SimpleString& rollNumber);
+    Student& getStudent(int index) const;
+
 
     void sort(SortCriteria criteria);
     void printList() const;
